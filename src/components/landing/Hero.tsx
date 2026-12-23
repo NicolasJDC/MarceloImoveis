@@ -57,7 +57,7 @@ export const Hero: React.FC = () => {
             <p className="text-sm sm:text-base text-gray-600 leading-relaxed font-normal max-w-2xl mx-auto lg:mx-0">
               Desfrute de dias tranquilos no Balneário Praia de Pernambuco, a apenas <strong>500 metros do mar</strong> (6 a 8 min a pé).
               Casa completa com piscina privativa iluminada em LED, ar-condicionado Split em todos os quartos,
-              berço para bebê, varanda gourmet, muros altos, portão eletrônico e monitoramento por câmeras para total privacidade.
+              varanda gourmet, muros altos, portão eletrônico e monitoramento por câmeras para total privacidade.
             </p>
 
             {/* Pílulas de Destaques */}
@@ -97,7 +97,7 @@ export const Hero: React.FC = () => {
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-4 bg-white hover:bg-gray-50 text-brand-navy font-montserrat font-bold text-xs sm:text-sm rounded-2xl border border-gray-200/90 shadow-sm hover:border-brand-navy/30 transition-all"
               >
                 <Eye className="w-4 h-4 text-brand-gold" />
-                <span>Ver Todas as 21 Fotos</span>
+                <span>Ver Todas as 20 Fotos</span>
               </a>
             </div>
 

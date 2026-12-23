@@ -51,7 +51,7 @@ export const Gallery: React.FC = () => {
         <div className="text-center mb-10">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 text-brand-navy border border-blue-200/80 text-xs font-semibold mb-4">
             <Camera className="w-3.5 h-3.5 text-brand-gold" />
-            <span>Galeria Completa — 21 Fotos Reais do Imóvel</span>
+            <span>Galeria Completa — 20 Fotos Reais do Imóvel</span>
           </div>
           <h2 className="font-montserrat font-extrabold text-2xl sm:text-3xl lg:text-4xl text-brand-navy">
             Conheça Cada Cantinho da Casa em Guarujá

@@ -7,7 +7,7 @@ Casa de temporada exclusiva para até 20 pessoas no Balneário Praia de Pernambu
 - **Capacidade**: Até 20 pessoas
 - **Localização**: Balneário Praia de Pernambuco, Guarujá - SP (a 500m da praia)
 - **Lazer**: Piscina privativa com cascata e iluminação noturna em LED, deck e varanda gourmet
-- **Quartos**: 3 dormitórios com ar-condicionado Split individual (inclui berço para bebê)
+- **Quartos**: 3 dormitórios com ar-condicionado Split individual
 - **Privacidade & Estrutura**: Muros altos, portão automatizado, câmeras de monitoramento e garagem coberta para 3 veículos
 - **Contato direto**: Marcelo • WhatsApp (13) 98865-9092
 

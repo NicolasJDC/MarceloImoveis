@@ -1,10 +1,10 @@
 import React from 'react';
-import { Bed, Snowflake, Baby, Shield, CheckCircle2, MessageCircle } from 'lucide-react';
+import { Bed, Snowflake, Users, Shield, CheckCircle2, MessageCircle } from 'lucide-react';
 import { roomDetails, houseHighlights } from '../../data/houseData';
 
 const iconMap: Record<string, React.ReactNode> = {
   'Suíte Master Casal': <Bed className="w-5 h-5 text-brand-gold" />,
-  'Quarto Família com Berço': <Baby className="w-5 h-5 text-brand-emerald" />,
+  'Quarto Família com Beliche': <Users className="w-5 h-5 text-brand-emerald" />,
   'Quarto Amigos & Crianças': <Shield className="w-5 h-5 text-brand-navy" />,
 };
 
@@ -20,7 +20,7 @@ export const RoomCards: React.FC = () => {
         <div className="text-center mb-12">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 text-brand-navy border border-blue-200/80 text-xs font-semibold mb-4">
             <Bed className="w-3.5 h-3.5 text-brand-gold" />
-            <span>3 Quartos Climatizados • Até 20 Pessoas • Berço para Bebê</span>
+            <span>3 Quartos Climatizados • Até 20 Pessoas</span>
           </div>
           <h2 className="font-montserrat font-extrabold text-2xl sm:text-3xl lg:text-4xl text-brand-navy">
             Quartos Aconchegantes para Toda a Família

@@ -71,13 +71,6 @@ export const propertyImages: PropertyImage[] = [
     description: 'Cama box de casal, ar-condicionado Split, ventilador de teto, guarda-roupa e janela colonial.',
   },
   {
-    id: 'bedroom_crib',
-    url: '/assets/f796f863-9eb2-48c9-bbf5-6787da7ce435.JPG',
-    title: 'Quarto Família com Berço de Bebê',
-    category: 'quartos',
-    description: 'Cama box de casal e berço infantil com grade, ideal para famílias com crianças pequenas.',
-  },
-  {
     id: 'bedroom_bunk',
     url: '/assets/8643e717-ea7c-4fb3-975c-42da0dd33933.JPG',
     title: 'Quarto com Beliche e Cama Box',
@@ -181,10 +174,10 @@ export const roomDetails = [
     imagem: '/assets/deaa0c66-9fa8-4e26-a94f-85e948a83bce.JPG',
   },
   {
-    nome: 'Quarto Família com Berço',
-    descricao: 'Pensado para quem viaja com bebês ou crianças de colo, garantindo noites tranquilas.',
-    itens: ['Cama Box Casal', 'Berço Infantil com Grade', 'Ar-Condicionado Split', 'Cabideiro & Armário', 'Janela Arejada'],
-    imagem: '/assets/f796f863-9eb2-48c9-bbf5-6787da7ce435.JPG',
+    nome: 'Quarto Família com Beliche',
+    descricao: 'Cama de casal e beliche no mesmo quarto, para a família ficar junta.',
+    itens: ['Cama Box Casal', 'Beliche de Madeira', 'Ar-Condicionado Split', 'Janela Colonial'],
+    imagem: '/assets/8643e717-ea7c-4fb3-975c-42da0dd33933.JPG',
   },
   {
     nome: 'Quarto Amigos & Crianças',
