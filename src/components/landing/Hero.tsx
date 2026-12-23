@@ -71,12 +71,12 @@ export const Hero: React.FC = () => {
                 <span className="text-[11px] font-semibold text-gray-700">500m da Praia</span>
               </div>
               <div className="flex items-center gap-2 p-2.5 bg-white rounded-xl border border-gray-100 shadow-xs">
-                <Sparkles className="w-4 h-4 text-brand-emerald shrink-0" />
-                <span className="text-[11px] font-semibold text-gray-700">100% com Ar Split</span>
+                <Bed className="w-4 h-4 text-brand-emerald shrink-0" />
+                <span className="text-[11px] font-semibold text-gray-700">4 Quartos (3 Suítes)</span>
               </div>
               <div className="flex items-center gap-2 p-2.5 bg-white rounded-xl border border-gray-100 shadow-xs">
                 <Car className="w-4 h-4 text-brand-gold shrink-0" />
-                <span className="text-[11px] font-semibold text-gray-700">3 Vagas Cobertas</span>
+                <span className="text-[11px] font-semibold text-gray-700">2 Vagas Cobertas</span>
               </div>
             </div>
 

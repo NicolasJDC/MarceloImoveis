@@ -138,7 +138,7 @@ export const propertyImages: PropertyImage[] = [
     url: '/assets/871ad0d8-0137-4e6c-894f-ba337862aeb0.JPG',
     title: 'Garagem Fechada com Portão Automatizado',
     category: 'seguranca',
-    description: 'Vaga para múltiplos carros sob pergolado com cobertura e portão automático.',
+    description: 'Vagas para 2 carros sob pergolado com cobertura e portão automático.',
   },
   {
     id: 'garage_walkway',
@@ -159,9 +159,10 @@ export const houseHighlights = {
   distanciaPraia: 'A 500 metros a pé da Praia de Pernambuco e Mar Casado (6 a 8 min de caminhada)',
   comercios: 'Próximo a padaria, supermercado, farmácia e Shopping Jequitimar',
   capacidade: 'Até 20 pessoas',
-  quartos: 3,
-  banheiros: 3,
-  vagas: 3,
+  quartos: 4,
+  suites: 3,
+  banheiros: 4,
+  vagas: 2,
   whatsappNumber: '5513988659092',
   whatsappDisplay: '(13) 98865-9092',
 };
@@ -221,7 +222,7 @@ export const amenitiesList = [
       { titulo: 'Muros Altos & Fechados', desc: 'Total privacidade visual da rua e dos vizinhos' },
       { titulo: 'Portão Eletrônico Automatizado', desc: 'Entrada e saída rápida com controle remoto' },
       { titulo: 'Câmeras Externas com Monitor', desc: 'Acompanhe as câmeras na TV dentro do quarto' },
-      { titulo: 'Garagem Coberta', desc: 'Espaço seguro para guardar até 3 veículos' },
+      { titulo: 'Garagem Coberta', desc: 'Espaço seguro para guardar até 2 veículos' },
     ],
   },
 ];

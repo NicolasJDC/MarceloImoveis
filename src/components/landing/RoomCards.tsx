@@ -20,7 +20,7 @@ export const RoomCards: React.FC = () => {
         <div className="text-center mb-12">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 text-brand-navy border border-blue-200/80 text-xs font-semibold mb-4">
             <Bed className="w-3.5 h-3.5 text-brand-gold" />
-            <span>3 Quartos Climatizados • Até 20 Pessoas</span>
+            <span>4 Quartos (3 Suítes) • 4 Banheiros • Até 20 Pessoas</span>
           </div>
           <h2 className="font-montserrat font-extrabold text-2xl sm:text-3xl lg:text-4xl text-brand-navy">
             Quartos Aconchegantes para Toda a Família
@@ -88,6 +88,9 @@ export const RoomCards: React.FC = () => {
 
         {/* CTA para WhatsApp */}
         <div className="text-center mt-12">
+          <p className="mb-5 text-sm text-gray-600">
+            A casa tem ainda um quarto com cama de casal. Peça as fotos pelo WhatsApp.
+          </p>
           <a
             href={whatsappUrl}
             target="_blank"
