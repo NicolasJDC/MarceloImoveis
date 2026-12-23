@@ -1,10 +1,19 @@
 {
   "framework": "vite",
+  "headers": [
+    {
+      "source": "/planejamento(.*)",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+    }
+  ],
   "rewrites": [
+    {
+      "source": "/planejamento",
+      "destination": "/planejamento/index.html"
+    },
     {
       "source": "/(.*)",
       "destination": "/index.html"
     }
   ]
 }
-
