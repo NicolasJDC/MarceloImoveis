@@ -164,16 +164,22 @@ const CartaoDia: React.FC<{ dia: Dia; hoje: boolean }> = ({ dia, hoje }) => (
       </div>
       <Detalhes post={dia.post} data={dia.data} />
       <div className="md:col-span-2 lg:col-span-1">
-        <h3 className="font-bold text-brand-navy">Story do dia</h3>
-        <p className="mb-2 text-gray-700">{dia.story.titulo}</p>
-        {dia.story.arquivo && (
-          <img
-            src={MIDIA + dia.story.arquivo}
-            alt={`Story: ${dia.story.titulo}`}
-            loading="lazy"
-            className="w-full max-w-[180px] aspect-[9/16] object-cover rounded-2xl"
-          />
-        )}
+        <h3 className="mb-2 font-bold text-brand-navy">{dia.stories.length > 1 ? 'Stories do dia, em ordem' : 'Story do dia'}</h3>
+        <div className="grid grid-cols-2 gap-4 max-w-[376px] lg:grid-cols-1">
+          {dia.stories.map((story) => (
+            <div key={story.titulo} className={story.arquivo ? 'flex flex-col justify-between' : 'col-span-full'}>
+              <p className="mb-2 text-gray-700">{story.titulo}</p>
+              {story.arquivo && (
+                <img
+                  src={MIDIA + story.arquivo}
+                  alt={`Story: ${story.titulo}`}
+                  loading="lazy"
+                  className="w-full max-w-[180px] aspect-[9/16] object-cover rounded-2xl"
+                />
+              )}
+            </div>
+          ))}
+        </div>
       </div>
     </div>
     {dia.reserva && (
@@ -204,7 +210,7 @@ export const Planejamento: React.FC = () => {
           <p className="font-montserrat font-bold text-brand-gold">Marcelo Hospedagem</p>
           <h1 className="mt-1 font-extrabold text-3xl sm:text-4xl">Planejamento de posts</h1>
           <p className="mt-3 max-w-2xl text-blue-100 leading-relaxed">
-            Um post e um story por dia no Instagram, de {diaMes(dias[0].data)} a {diaMes(ultimo)}.{' '}
+            Posts e stories de cada dia no Instagram, de {diaMes(dias[0].data)} a {diaMes(ultimo)}.{' '}
             {faltam > 0 &&
               `${faltam === 1 ? 'Um post espera' : `${faltam} posts esperam`} a confirmação do Marcelo.`}
           </p>

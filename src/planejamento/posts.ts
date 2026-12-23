@@ -23,7 +23,7 @@ export interface Dia {
   data: string; // AAAA-MM-DD
   post: Post;
   reserva?: Post;
-  story: { titulo: string; arquivo?: string };
+  stories: { titulo: string; arquivo?: string }[]; // na ordem de postagem
 }
 
 const imagem = (arquivo: string): Midia => ({ tipo: 'imagem', arquivo });
@@ -41,11 +41,14 @@ export const dias: Dia[] = [
       midias: imagens('23-qua-carrossel', 6),
       legenda: `Casa de temporada no Guarujá com piscina, para até 20 pessoas, a 500 m da Praia de Pernambuco.
 Tem 4 quartos (3 suítes), churrasqueira, Wi-Fi, cozinha equipada e ar-condicionado em todos os quartos.
-Mande a data e o número de pessoas no WhatsApp (13) 98865-9092. Se quiser, mostramos a casa por chamada de vídeo.
+Réveillon já esgotado! Para janeiro e Carnaval, mande a data e o número de pessoas no WhatsApp (13) 98865-9092. Se quiser, mostramos a casa por chamada de vídeo.
 Envie para quem está organizando a viagem.
 #guaruja #casadetemporada #praiadepernambuco`,
     },
-    story: { titulo: 'Quem você traria?', arquivo: '23-qua-story-quem-voce-traria.jpg' },
+    stories: [
+      { titulo: 'Réveillon esgotado', arquivo: '23-qua-story-reveillon-esgotado.jpg' },
+      { titulo: 'Quem você traria?', arquivo: '23-qua-story-quem-voce-traria.jpg' },
+    ],
   },
   {
     data: '2026-12-24',
@@ -58,7 +61,7 @@ Envie para quem está organizando a viagem.
 Marque aqui quem não pode faltar na próxima viagem.
 #feliznatal #guaruja #casadetemporada`,
     },
-    story: { titulo: 'Feliz Natal', arquivo: '24-qui-story-feliz-natal.jpg' },
+    stories: [{ titulo: 'Feliz Natal', arquivo: '24-qui-story-feliz-natal.jpg' }],
   },
   {
     data: '2026-12-25',
@@ -68,10 +71,10 @@ Marque aqui quem não pode faltar na próxima viagem.
       situacao: 'pronto',
       midias: [video('25-sex-reel-dia-ou-noite')],
       legenda: `Piscina de dia ou à noite? Comenta "dia" ou "noite" e marca quem iria com você.
-Casa em Pernambuco, Guarujá, para até 20 pessoas. Para reservar: (13) 98865-9092.
+Casa em Pernambuco, Guarujá, para até 20 pessoas. Para janeiro ou Carnaval, mande a data: (13) 98865-9092.
 #guaruja #casacompiscina #casadetemporada`,
     },
-    story: { titulo: 'Enquete: dia ou noite?', arquivo: '25-sex-story-enquete-piscina.jpg' },
+    stories: [{ titulo: 'Enquete: dia ou noite?', arquivo: '25-sex-story-enquete-piscina.jpg' }],
   },
   {
     data: '2026-12-26',
@@ -84,7 +87,7 @@ Casa em Pernambuco, Guarujá, para até 20 pessoas. Para reservar: (13) 98865-90
 O que você sempre esquece?
 #guaruja #casadepraia #viagememfamilia`,
     },
-    story: { titulo: 'Janeiro ou Carnaval?', arquivo: '26-sab-story-qual-a-data.jpg' },
+    stories: [{ titulo: 'Janeiro ou Carnaval?', arquivo: '26-sab-story-qual-a-data.jpg' }],
   },
   {
     data: '2026-12-27',
@@ -95,7 +98,7 @@ O que você sempre esquece?
       confirmar: ['São 3 camas de casal, 3 beliches e 10 colchões extras?'],
       midias: [video('27-dom-reel-cabem-20-pessoas')],
       legenda: `Cabem 20 pessoas nesta casa? Cabem. São 4 quartos, sendo 3 suítes, com 3 camas de casal, 3 beliches e 10 colchões extras. Tem piscina e fica a 500 m da Praia de Pernambuco, no Guarujá.
-Marque quem dormiria no beliche. Para reservar, mande a data e quantas pessoas vão: (13) 98865-9092.
+Marque quem dormiria no beliche. Para janeiro ou Carnaval, mande a data e quantas pessoas vão: (13) 98865-9092.
 #guaruja #casadetemporada #casacompiscina`,
     },
     reserva: {
@@ -103,10 +106,10 @@ Marque quem dormiria no beliche. Para reservar, mande a data e quantas pessoas v
       titulo: 'Apresentação da casa',
       situacao: 'pronto',
       midias: [video('27-dom-reserva-reel-apresentacao')],
-      legenda: `Procurando casa no Guarujá para a família toda? Esta tem piscina e fica a 500 m da Praia de Pernambuco. Para saber o valor, mande a data e quantas pessoas vão: (13) 98865-9092.
+      legenda: `Procurando casa no Guarujá para a família toda? Esta tem piscina e fica a 500 m da Praia de Pernambuco. Para saber o valor em janeiro ou no Carnaval, mande a data e quantas pessoas vão: (13) 98865-9092.
 #guaruja #casadetemporada #casacompiscina`,
     },
-    story: { titulo: 'Compartilhar o Reel do dia' },
+    stories: [{ titulo: 'Compartilhar o Reel do dia' }],
   },
   {
     data: '2026-12-28',
@@ -124,7 +127,7 @@ Marque quem dormiria no beliche. Para reservar, mande a data e quantas pessoas v
 Salve e mande para quem está organizando a viagem. Faltou alguma pergunta? Escreva nos comentários.
 #guaruja #casadetemporada #viagememgrupo`,
     },
-    story: { titulo: 'Compartilhar o carrossel do dia' },
+    stories: [{ titulo: 'Compartilhar o carrossel do dia' }],
   },
 ];
 
