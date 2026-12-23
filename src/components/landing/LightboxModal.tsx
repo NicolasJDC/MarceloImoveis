@@ -1,5 +1,5 @@
-import React, { useEffect } from 'react';
-import { X, ChevronLeft, ChevronRight, Download } from 'lucide-react';
+import React, { useEffect, useRef } from 'react';
+import { X, ChevronLeft, ChevronRight } from 'lucide-react';
 import type { PropertyImage } from '../../data/houseData';
 
 interface LightboxModalProps {
@@ -31,23 +31,39 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isOpen, onPrev, onNext, onClose]);
 
+  // No celular, passar o dedo para o lado troca a foto.
+  const toqueInicial = useRef(0);
+
   if (!isOpen || images.length === 0) return null;
 
   const currentImg = images[currentIndex];
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/95 backdrop-blur-md animate-fade-in p-2 sm:p-4">
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label="Fotos da casa"
+      onTouchStart={(e) => {
+        toqueInicial.current = e.touches[0].clientX;
+      }}
+      onTouchEnd={(e) => {
+        const distancia = e.changedTouches[0].clientX - toqueInicial.current;
+        if (distancia > 50) onPrev();
+        if (distancia < -50) onNext();
+      }}
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/95 backdrop-blur-md animate-fade-in p-2 sm:p-4"
+    >
       {/* Botão Fechar */}
       <button
         onClick={onClose}
-        className="absolute top-4 right-4 z-50 p-2.5 rounded-full bg-white/10 hover:bg-white/25 text-white transition-colors"
+        className="absolute top-[calc(1rem+env(safe-area-inset-top))] right-4 z-50 p-2.5 rounded-full bg-white/10 hover:bg-white/25 text-white transition-colors"
         aria-label="Fechar"
       >
         <X className="w-6 h-6" />
       </button>
 
       {/* Contador no Topo */}
-      <div className="absolute top-4 left-4 z-50 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md text-white text-xs font-semibold font-mono border border-white/15">
+      <div className="absolute top-[calc(1rem+env(safe-area-inset-top))] left-4 z-50 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md text-white text-sm font-semibold border border-white/15">
         Foto {currentIndex + 1} de {images.length}
       </div>
 
@@ -76,7 +92,7 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
           <h3 className="font-montserrat font-bold text-base sm:text-lg text-white">
             {currentImg.title}
           </h3>
-          <p className="text-xs sm:text-sm text-gray-300 mt-1 font-light">
+          <p className="text-base text-gray-200 mt-1">
             {currentImg.description}
           </p>
         </div>

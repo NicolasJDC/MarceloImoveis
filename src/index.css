@@ -35,6 +35,14 @@
   background: #94A3B8;
 }
 
+/* Faixas que passam para o lado, sem barra visível */
+.sem-barra {
+  scrollbar-width: none;
+}
+.sem-barra::-webkit-scrollbar {
+  display: none;
+}
+
 /* Animações */
 @keyframes fade-in {
   from { opacity: 0; transform: translateY(8px); }
@@ -44,19 +52,11 @@
   animation: fade-in 0.3s ease-out;
 }
 
-@keyframes bounce-subtle {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-6px); }
-}
-.animate-bounce-subtle {
-  animation: bounce-subtle 3s ease-in-out infinite;
-}
-
-@keyframes whatsapp-pulse {
-  0% { transform: scale(1); opacity: 0.6; }
-  70% { transform: scale(1.5); opacity: 0; }
-  100% { transform: scale(1.5); opacity: 0; }
-}
-.animate-whatsapp-pulse {
-  animation: whatsapp-pulse 2s ease-out infinite;
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-fade-in {
+    animation: none;
+  }
 }

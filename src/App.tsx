@@ -4,9 +4,9 @@ import { Hero } from './components/landing/Hero';
 import { Gallery } from './components/landing/Gallery';
 import { RoomCards } from './components/landing/RoomCards';
 import { Amenities } from './components/landing/Amenities';
-import { PriceSimulator } from './components/landing/PriceSimulator';
+import { ComoReservar } from './components/landing/ComoReservar';
 import { Footer } from './components/landing/Footer';
-import { FloatingWhatsApp } from './components/landing/FloatingWhatsApp';
+import { BarraPedido } from './components/landing/BarraPedido';
 
 export const App: React.FC = () => {
   return (
@@ -17,10 +17,10 @@ export const App: React.FC = () => {
         <Gallery />
         <RoomCards />
         <Amenities />
-        <PriceSimulator />
+        <ComoReservar />
       </main>
       <Footer />
-      <FloatingWhatsApp />
+      <BarraPedido />
     </div>
   );
 };

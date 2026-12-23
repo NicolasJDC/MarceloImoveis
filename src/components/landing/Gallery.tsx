@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
-import { Camera, Search } from 'lucide-react';
-import { propertyImages, type PropertyImage } from '../../data/houseData';
+import { miniatura, propertyImages, type PropertyImage } from '../../data/houseData';
 import { LightboxModal } from './LightboxModal';
 
 type CategoryFilter = 'todos' | PropertyImage['category'];
@@ -17,6 +16,7 @@ const categories: { key: CategoryFilter; label: string; count: number }[] = [
 
 export const Gallery: React.FC = () => {
   const [activeFilter, setActiveFilter] = useState<CategoryFilter>('todos');
+  const [expandida, setExpandida] = useState(false);
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [lightboxIndex, setLightboxIndex] = useState(0);
 
@@ -24,6 +24,9 @@ export const Gallery: React.FC = () => {
     activeFilter === 'todos'
       ? propertyImages
       : propertyImages.filter((img) => img.category === activeFilter);
+
+  // Fechada, a galeria mostra só as cinco melhores fotos.
+  const visiveis = expandida ? filteredImages : propertyImages.slice(1, 6);
 
   const openLightbox = (index: number) => {
     setLightboxIndex(index);
@@ -37,89 +40,72 @@ export const Gallery: React.FC = () => {
   };
 
   const prevImage = () => {
-    setLightboxIndex((prev) => (prev === 0 ? filteredImages.length - 1 : prev - 1));
+    setLightboxIndex((prev) => (prev === 0 ? visiveis.length - 1 : prev - 1));
   };
 
   const nextImage = () => {
-    setLightboxIndex((prev) => (prev === filteredImages.length - 1 ? 0 : prev + 1));
+    setLightboxIndex((prev) => (prev === visiveis.length - 1 ? 0 : prev + 1));
   };
 
   return (
-    <section id="galeria" className="py-16 lg:py-24 bg-white">
+    <section id="galeria" className="scroll-mt-20 py-12 lg:py-16 bg-brand-bg">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Cabeçalho da Seção */}
-        <div className="text-center mb-10">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 text-brand-navy border border-blue-200/80 text-xs font-semibold mb-4">
-            <Camera className="w-3.5 h-3.5 text-brand-gold" />
-            <span>Galeria Completa — 20 Fotos Reais do Imóvel</span>
-          </div>
-          <h2 className="font-montserrat font-extrabold text-2xl sm:text-3xl lg:text-4xl text-brand-navy">
-            Conheça Cada Cantinho da Casa em Guarujá
-          </h2>
-          <p className="mt-3 text-sm text-gray-500 max-w-xl mx-auto">
-            Fotos reais e atuais do imóvel no Balneário Praia de Pernambuco. Sem surpresas: o que você vê é exatamente o que vai encontrar.
-          </p>
-        </div>
+        <h2 className="font-montserrat font-extrabold text-2xl sm:text-3xl lg:text-4xl text-brand-navy">Conheça a casa por dentro</h2>
+        <p className="mt-2 text-base text-gray-700">Fotos reais da casa. Toque em uma para ampliar.</p>
 
-        {/* Filtros por Categoria */}
-        <div className="flex flex-wrap items-center justify-center gap-2 mb-10">
-          {categories.map((cat) => (
-            <button
-              key={cat.key}
-              onClick={() => setActiveFilter(cat.key)}
-              className={`px-4 py-2 rounded-xl text-xs font-semibold border transition-all ${
-                activeFilter === cat.key
-                  ? 'bg-brand-navy text-white border-brand-navy shadow-md shadow-brand-navy/20'
-                  : 'bg-white text-gray-600 border-gray-200 hover:border-brand-navy/30 hover:text-brand-navy'
-              }`}
-            >
-              {cat.label}
-              <span
-                className={`ml-1.5 text-[10px] font-mono ${
-                  activeFilter === cat.key ? 'text-brand-gold' : 'text-gray-400'
+        {expandida && (
+          <div className="mt-5 -mx-4 px-4 sm:mx-0 sm:px-0 flex sm:flex-wrap gap-2 overflow-x-auto sem-barra">
+            {categories.map((cat) => (
+              <button
+                key={cat.key}
+                type="button"
+                aria-pressed={activeFilter === cat.key}
+                onClick={() => setActiveFilter(cat.key)}
+                className={`shrink-0 min-h-[44px] px-4 rounded-full text-sm font-semibold border ${
+                  activeFilter === cat.key
+                    ? 'bg-brand-navy text-white border-brand-navy'
+                    : 'bg-white text-brand-navy border-gray-300'
                 }`}
               >
-                ({cat.count})
-              </span>
-            </button>
-          ))}
-        </div>
+                {cat.label} ({cat.count})
+              </button>
+            ))}
+          </div>
+        )}
 
-        {/* Grid de Fotos */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
-          {filteredImages.map((img, index) => (
+        <div className={`mt-5 grid grid-cols-2 gap-3 sm:gap-4 ${expandida ? 'sm:grid-cols-3 lg:grid-cols-5' : 'lg:grid-cols-4'}`}>
+          {visiveis.map((img, index) => (
             <button
               key={img.id}
+              type="button"
               onClick={() => openLightbox(index)}
-              className="group relative rounded-2xl overflow-hidden bg-gray-100 aspect-[4/3] cursor-pointer focus:outline-none focus:ring-2 focus:ring-brand-navy/40 focus:ring-offset-2 transition-shadow hover:shadow-xl"
+              className={`relative rounded-2xl overflow-hidden bg-gray-200 focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-navy ${
+                !expandida && index === 0 ? 'col-span-2 row-span-2 aspect-square lg:aspect-auto' : 'aspect-[3/4] sm:aspect-square lg:aspect-[3/4]'
+              }`}
             >
               <img
-                src={img.url}
+                src={!expandida && index === 0 ? img.url : miniatura(img.url)}
                 alt={img.title}
                 loading="lazy"
-                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                className="absolute inset-0 w-full h-full object-cover"
               />
-              {/* Overlay no Hover */}
-              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-3 sm:p-4">
-                <h4 className="text-white text-xs sm:text-sm font-bold font-montserrat leading-tight">
-                  {img.title}
-                </h4>
-                <p className="text-gray-300 text-[10px] sm:text-xs mt-0.5 line-clamp-2">
-                  {img.description}
-                </p>
-              </div>
-              {/* Ícone de Zoom */}
-              <div className="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity border border-white/30">
-                <Search className="w-3.5 h-3.5 text-white" />
-              </div>
             </button>
           ))}
         </div>
+
+        {!expandida && (
+          <button
+            type="button"
+            onClick={() => setExpandida(true)}
+            className="mt-5 w-full sm:w-auto min-h-[48px] px-6 rounded-2xl border border-brand-navy bg-white text-brand-navy font-montserrat font-bold text-base"
+          >
+            Ver as {propertyImages.length} fotos
+          </button>
+        )}
       </div>
 
-      {/* Lightbox Modal */}
       <LightboxModal
-        images={filteredImages}
+        images={visiveis}
         currentIndex={lightboxIndex}
         isOpen={lightboxOpen}
         onClose={closeLightbox}
@@ -129,4 +115,3 @@ export const Gallery: React.FC = () => {
     </section>
   );
 };
-
