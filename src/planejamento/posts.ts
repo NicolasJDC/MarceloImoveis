@@ -2,7 +2,7 @@
 // Para incluir um dia: coloque os arquivos em public/planejamento/midia/ e adicione um item em `dias`.
 // A página e este repositório são públicos: não escreva preços, comissões, endereços ou dados pessoais.
 
-export type Situacao = 'pronto' | 'confirmar' | 'postado';
+export type Situacao = 'pronto' | 'confirmar' | 'gravar' | 'postado';
 
 export interface Midia {
   tipo: 'imagem' | 'video';
@@ -14,7 +14,7 @@ export interface Post {
   formato: 'Post' | 'Carrossel' | 'Reel';
   titulo: string;
   situacao: Situacao;
-  midias: Midia[];
+  midias: Midia[]; // vazio enquanto o vídeo não foi gravado
   legenda: string;
   confirmar?: string[];
 }
@@ -128,6 +128,80 @@ Salve e mande para quem está organizando a viagem. Faltou alguma pergunta? Escr
 #guaruja #casadetemporada #viagememgrupo`,
     },
     stories: [{ titulo: 'Compartilhar o carrossel do dia' }],
+  },
+  {
+    data: '2026-12-29',
+    post: {
+      formato: 'Carrossel',
+      titulo: '3 dias no Guarujá: roteiro pronto',
+      situacao: 'pronto',
+      midias: imagens('29-ter-carrossel', 6),
+      legenda: `O que fazer em 3 dias no Guarujá, com praia, mirante, aquário e plano B para dia de chuva.
+Confira os horários e as condições do mar antes de sair.
+Salve para a viagem e mande para o grupo. Que lugar faltou na lista?
+#guaruja #oquefazernoguaruja #praiadepernambuco`,
+    },
+    stories: [{ titulo: 'Qual praia é a sua favorita?', arquivo: '29-ter-story-qual-praia.jpg' }],
+  },
+  {
+    data: '2026-12-30',
+    post: {
+      formato: 'Reel',
+      titulo: 'Marcelo mostra a casa',
+      situacao: 'gravar',
+      midias: [],
+      legenda: `Oi, eu sou o Marcelo e vou te mostrar a casa por dentro. Fica em Pernambuco, no Guarujá, a 500 m da praia, e recebe até 20 pessoas.
+Para janeiro ou Carnaval, mande a data e quantas pessoas vão: (13) 98865-9092.
+#guaruja #casadetemporada #casacompiscina`,
+    },
+    reserva: {
+      formato: 'Post',
+      titulo: 'Quem é você no grupo da viagem?',
+      situacao: 'pronto',
+      midias: [imagem('30-qua-pronto-quem-e-voce.jpg')],
+      legenda: `Todo grupo de viagem tem esses seis. Marque cada um e assuma qual é você.
+#guaruja #viagementreamigos #viagememfamilia`,
+    },
+    stories: [{ titulo: 'Quem organiza a viagem?', arquivo: '30-qua-story-quem-organiza.jpg' }],
+  },
+  {
+    data: '2026-12-31',
+    post: {
+      formato: 'Post',
+      titulo: 'Feliz 2027',
+      situacao: 'pronto',
+      midias: [imagem('31-qui-feliz-2027.jpg')],
+      legenda: `Obrigado a todo mundo que passou pelas nossas casas em 2026. Que 2027 tenha mais praia, mais encontro e mais tempo junto. Feliz ano novo!
+Conta aqui: com quem você quer viajar este ano?
+#feliz2027 #guaruja #casadetemporada`,
+    },
+    stories: [{ titulo: 'Feliz 2027', arquivo: '31-qui-story-feliz-2027.jpg' }],
+  },
+  {
+    data: '2027-01-01',
+    post: {
+      formato: 'Post',
+      titulo: 'Feriados de 2027 para ir à praia',
+      situacao: 'pronto',
+      midias: [imagem('01-sex-feriados-2027.jpg')],
+      legenda: `Primeiro dia do ano é dia de marcar viagem. Estes são os feriados de 2027 que dão uns dias de praia.
+Salve, mande para o grupo e escolham a data. Para consultar a casa: (13) 98865-9092.
+#feriados2027 #guaruja #casadetemporada`,
+    },
+    stories: [{ titulo: 'Qual feriado você quer na praia?', arquivo: '01-sex-story-qual-feriado.jpg' }],
+  },
+  {
+    data: '2027-01-02',
+    post: {
+      formato: 'Reel',
+      titulo: 'Você chegou na casa de praia',
+      situacao: 'pronto',
+      midias: [video('02-sab-reel-voce-chegou')],
+      legenda: `Quem é o primeiro a largar a mala e pular na piscina? Marque aqui.
+Casa em Pernambuco, Guarujá, para até 20 pessoas. Para janeiro ou Carnaval, mande a data: (13) 98865-9092.
+#guaruja #casacompiscina #casadetemporada`,
+    },
+    stories: [{ titulo: 'Onde vai passar o Carnaval?', arquivo: '02-sab-story-carnaval.jpg' }],
   },
 ];
 

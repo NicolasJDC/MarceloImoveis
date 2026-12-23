@@ -20,6 +20,7 @@ const linkWhatsApp = (texto: string) => `https://wa.me/?text=${encodeURIComponen
 const situacoes: Record<Situacao, { texto: string; selo: string; ponto: string }> = {
   pronto: { texto: 'Pronto para postar', selo: 'bg-brand-emerald-light text-emerald-900', ponto: 'bg-brand-emerald' },
   confirmar: { texto: 'Falta confirmar', selo: 'bg-amber-100 text-amber-900', ponto: 'bg-amber-400' },
+  gravar: { texto: 'Falta gravar', selo: 'bg-blue-100 text-blue-900', ponto: 'bg-blue-400' },
   postado: { texto: 'Já postado', selo: 'bg-gray-200 text-gray-700', ponto: 'bg-gray-400' },
 };
 
@@ -29,6 +30,18 @@ const Galeria: React.FC<{ midias: Midia[]; titulo: string }> = ({ midias, titulo
   const irPara = (i: number) =>
     trilho.current?.scrollTo({ left: i * trilho.current.clientWidth, behavior: 'smooth' });
   const varias = midias.length > 1;
+  if (midias.length === 0) {
+    return (
+      <a
+        href="#gravar"
+        className="flex aspect-[3/4] flex-col items-center justify-center gap-3 rounded-2xl bg-blue-50 p-6 text-center text-brand-navy"
+      >
+        <Video className="w-10 h-10" />
+        <span className="font-semibold">O Marcelo grava este vídeo em {diaMes(diaDeGravacao.data)}</span>
+        <span className="text-sm underline">Ver o que gravar</span>
+      </a>
+    );
+  }
   const seta =
     'absolute top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/90 text-brand-navy shadow flex items-center justify-center disabled:opacity-0';
 
@@ -185,7 +198,9 @@ const CartaoDia: React.FC<{ dia: Dia; hoje: boolean }> = ({ dia, hoje }) => (
     {dia.reserva && (
       <details className="mt-6 rounded-2xl bg-brand-bg p-4">
         <summary className="cursor-pointer min-h-[44px] flex items-center font-semibold text-brand-navy">
-          Ver o reserva, caso a confirmação não chegue a tempo
+          {dia.post.situacao === 'gravar'
+            ? 'Ver o reserva, caso o vídeo não fique pronto a tempo'
+            : 'Ver o reserva, caso a confirmação não chegue a tempo'}
         </summary>
         <div className="mt-4 grid gap-6 md:grid-cols-[300px_minmax(0,1fr)]">
           <div className="w-full max-w-[300px] mx-auto md:mx-0">
@@ -223,7 +238,7 @@ export const Planejamento: React.FC = () => {
             <a
               key={d.data}
               href={`#dia-${d.data}`}
-              className={`shrink-0 min-w-[52px] rounded-xl px-2 py-1.5 text-center ${
+              className={`relative shrink-0 min-w-[52px] rounded-xl px-2 py-1.5 text-center ${
                 d.data === hoje ? 'bg-brand-navy text-white' : 'text-brand-navy hover:bg-gray-100'
               }`}
             >
