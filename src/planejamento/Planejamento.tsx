@@ -1,6 +1,6 @@
 import React, { useRef, useState } from 'react';
 import { Check, ChevronLeft, ChevronRight, Copy, MessageCircle, Video } from 'lucide-react';
-import { dias, proximasDatas, videosParaGravar, type Dia, type Midia, type Post, type Situacao } from './posts';
+import { diaDeGravacao, dias, proximasDatas, videosParaGravar, type Dia, type Midia, type Post, type Situacao } from './posts';
 
 const MIDIA = '/planejamento/midia/';
 
@@ -244,13 +244,26 @@ export const Planejamento: React.FC = () => {
             Grave com o celular em pé, de dia, com a casa arrumada e as luzes acesas. Faça de 15 a 30 segundos e comece
             pela melhor imagem. Não mostre o número da casa, placas de carro nem a tela das câmeras.
           </p>
-          <div className="mt-5 grid gap-4 md:grid-cols-2">
+          <div className="mt-5 rounded-2xl bg-white border border-gray-200 p-5">
+            <h3 className="font-bold text-xl text-brand-navy">
+              Dia de gravação: {semana(diaDeGravacao.data, 'long')}, {diaMes(diaDeGravacao.data)}
+            </h3>
+            <p className="mt-2 max-w-2xl leading-relaxed">{diaDeGravacao.orientacao}</p>
+            <ol className="mt-3 max-w-2xl list-decimal pl-5 space-y-1.5 leading-relaxed">
+              {diaDeGravacao.cenas.map((c) => (
+                <li key={c}>{c}</li>
+              ))}
+            </ol>
+            <p className="mt-3 max-w-2xl font-semibold text-brand-navy">{diaDeGravacao.lembrete}</p>
+          </div>
+          <h3 className="mt-8 font-bold text-xl text-brand-navy">Roteiros</h3>
+          <div className="mt-3 grid gap-4 md:grid-cols-2">
             {videosParaGravar.map((v) => (
               <article key={v.titulo} className="rounded-2xl bg-white border border-gray-200 p-5">
-                <h3 className="flex items-center gap-2 font-bold text-lg text-brand-navy">
+                <h4 className="flex items-center gap-2 font-bold text-lg text-brand-navy">
                   <Video className="w-5 h-5 shrink-0" />
                   {v.titulo}
-                </h3>
+                </h4>
                 <ol className="mt-3 list-decimal pl-5 space-y-1.5 leading-relaxed">
                   {v.cenas.map((c) => (
                     <li key={c}>{c}</li>

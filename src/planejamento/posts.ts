@@ -128,6 +128,22 @@ Salve e mande para quem está organizando a viagem. Faltou alguma pergunta? Escr
   },
 ];
 
+export const diaDeGravacao = {
+  data: '2026-12-28',
+  orientacao: 'Em cada casa, siga esta ordem. Os vídeos entram nos posts a partir de 29 de dezembro, depois da edição.',
+  cenas: [
+    'Piscina: 10 segundos parado e 10 segundos andando em volta.',
+    'Marcelo na piscina, falando a primeira frase do “Tour da casa”.',
+    'Sala, cozinha e churrasqueira: 5 segundos em cada, andando devagar.',
+    'Todos os quartos e banheiros: 5 segundos em cada.',
+    'Detalhes: cascata ligada, ar-condicionado, rede, sinuca ou sauna, se houver.',
+    'Marcelo na porta, falando o “Como reservar sem cair em golpe”, se a forma de reserva já estiver combinada.',
+    'Caminhada até a praia, para o “Da casa até a praia”.',
+    'Fotos na vertical de cada cômodo, principalmente no Jardim Virgínia.',
+  ],
+  lembrete: 'Grave cada cena duas vezes, com o celular em pé e sem música ligada. Não filme outras pessoas nem objetos delas.',
+};
+
 export const videosParaGravar: { titulo: string; cenas: string[]; aviso?: string }[] = [
   {
     titulo: 'Tour da casa',
