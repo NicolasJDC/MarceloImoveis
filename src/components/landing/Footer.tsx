@@ -73,13 +73,13 @@ export const Footer: React.FC = () => {
                 <MapPin className="w-4 h-4 text-brand-gold shrink-0 mt-0.5" />
                 <div>
                   <p className="text-sm text-blue-100 font-semibold leading-tight">
-                    {houseHighlights.endereco}
+                    {houseHighlights.bairro}
                   </p>
                   <p className="text-xs text-blue-200/70 mt-0.5">
-                    {houseHighlights.bairro}, {houseHighlights.cidade}
+                    {houseHighlights.cidade}
                   </p>
                   <p className="text-[11px] text-blue-200/50">
-                    CEP {houseHighlights.cep}
+                    Endereço completo enviado após a reserva
                   </p>
                 </div>
               </div>

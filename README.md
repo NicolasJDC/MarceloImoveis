@@ -1,11 +1,11 @@
 # 🌴 Marcelo Hospedagens — Casa com Piscina Privativa no Guarujá
 
-Casa de temporada exclusiva para até 20 pessoas no Balneário Praia de Pernambuco, Guarujá - SP (Rua dos Ubás, 200). Apenas 500 metros a pé da Praia de Pernambuco e Mar Casado.
+Casa de temporada exclusiva para até 20 pessoas no Balneário Praia de Pernambuco, Guarujá - SP. Apenas 500 metros a pé da Praia de Pernambuco e Mar Casado.
 
 ## Características
 
 - **Capacidade**: Até 20 pessoas
-- **Localização**: Rua dos Ubás, 200 • Balneário Praia de Pernambuco, Guarujá - SP (a 500m da praia)
+- **Localização**: Balneário Praia de Pernambuco, Guarujá - SP (a 500m da praia)
 - **Lazer**: Piscina privativa com cascata e iluminação noturna em LED, deck e varanda gourmet
 - **Quartos**: 3 dormitórios com ar-condicionado Split individual (inclui berço para bebê)
 - **Privacidade & Estrutura**: Muros altos, portão automatizado, câmeras de monitoramento e garagem coberta para 3 veículos

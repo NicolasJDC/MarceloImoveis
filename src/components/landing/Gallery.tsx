@@ -57,7 +57,7 @@ export const Gallery: React.FC = () => {
             Conheça Cada Cantinho da Casa em Guarujá
           </h2>
           <p className="mt-3 text-sm text-gray-500 max-w-xl mx-auto">
-            Fotos reais e atuais do imóvel no Balneário Praia de Pernambuco (Rua dos Ubás, 200). Sem surpresas: o que você vê é exatamente o que vai encontrar.
+            Fotos reais e atuais do imóvel no Balneário Praia de Pernambuco. Sem surpresas: o que você vê é exatamente o que vai encontrar.
           </p>
         </div>
 
