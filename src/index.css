@@ -43,20 +43,125 @@
   display: none;
 }
 
-/* Animações */
-@keyframes fade-in {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: translateY(0); }
+/* Movimento. Só opacidade e transformação, que não pesam no celular. */
+@keyframes surgir-de-baixo {
+  from { opacity: 0; transform: translateY(18px); }
 }
-.animate-fade-in {
-  animation: fade-in 0.3s ease-out;
+@keyframes zoom-lento {
+  from { transform: scale(1.02); }
+  to { transform: scale(1.14); }
+}
+@keyframes encher {
+  from { transform: scaleX(0); }
+}
+@keyframes trocar-numero {
+  from { opacity: 0; transform: translateY(8px); }
+}
+@keyframes crescer {
+  from { transform: scale(0.6); }
+}
+@keyframes subir-painel {
+  from { transform: translateY(100%); }
+}
+@keyframes descer-painel {
+  to { transform: translateY(100%); }
+}
+@keyframes aparecer {
+  from { opacity: 0; }
 }
 
+.surgir {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.6s ease-out, transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.surgir.visto {
+  opacity: 1;
+  transform: none;
+}
+
+.entrar { animation: surgir-de-baixo 0.7s 0.1s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+.entrar-2 { animation-delay: 0.22s; }
+.entrar-3 { animation-delay: 0.34s; }
+
+/* Capa: as fotos se misturam enquanto a atual se aproxima devagar */
+.slide {
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+.slide.ativo { opacity: 1; }
+.slide img { animation: zoom-lento 9s ease-out both paused; }
+.slide.ativo img { animation-play-state: running; }
+.progresso { animation: encher 6s linear; }
+.capa.parada .progresso,
+.capa.parada .slide img { animation-play-state: paused; }
+
+.tocavel { transition: transform 0.15s ease-out, background-color 0.2s, border-color 0.2s, color 0.2s; }
+.tocavel:active { transform: scale(0.96); }
+.numero { animation: trocar-numero 0.25s ease-out; }
+.dia-ponta { animation: crescer 0.25s cubic-bezier(0.3, 1.5, 0.5, 1); }
+.item { animation: surgir-de-baixo 0.4s ease-out backwards; }
+.balao { animation: crescer 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.1); transform-origin: top right; }
+
+.link-menu {
+  background: linear-gradient(#D4AF37, #D4AF37) left bottom / 0 2px no-repeat;
+  padding-block: 4px;
+  transition: background-size 0.25s ease-out, color 0.2s;
+}
+@media (hover: hover) {
+  .link-menu:hover { background-size: 100% 2px; }
+  .foto img { transition: transform 0.6s ease-out; }
+  .foto:hover img { transform: scale(1.05); }
+}
+
+/* Calendário: sobe de baixo no celular, abre no centro no computador */
+.painel {
+  width: 100%;
+  max-width: 100%;
+  margin: auto 0 0;
+  padding: 0;
+  border: 0;
+  border-radius: 1.75rem 1.75rem 0 0;
+  background: #fff;
+  color: #1F2937;
+  overflow: hidden;
+  transition: transform 0.2s ease-out;
+}
+.painel[open] { animation: subir-painel 0.35s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.painel.fechando { animation: descer-painel 0.22s ease-in forwards; }
+.painel::backdrop { background: rgb(23 37 84 / 0.6); animation: aparecer 0.3s; }
+.painel.fechando::backdrop { opacity: 0; transition: opacity 0.2s; }
+@media (min-width: 1024px) {
+  .painel { width: 460px; margin: auto; border-radius: 1.75rem; }
+  .painel[open] { animation: surgir-de-baixo 0.3s ease-out; }
+  .painel.fechando { animation: aparecer 0.2s reverse forwards; }
+}
+
+.tela-cheia {
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: #0b1120;
+  overflow: hidden;
+}
+
+::view-transition-group(foto) {
+  animation-duration: 0.35s;
+  animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+::view-transition-old(root),
+::view-transition-new(root) { animation-duration: 0.25s; }
+
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
+  html { scroll-behavior: auto; }
+  *, *::before, *::after, ::backdrop {
+    animation: none !important;
+    transition: none !important;
   }
-  .animate-fade-in {
-    animation: none;
-  }
+  .surgir { opacity: 1; transform: none; }
+  .so-com-movimento { display: none; }
 }

@@ -38,3 +38,10 @@ export const mensagemSemData = (pessoas: number) =>
   `Oi, Marcelo! Vi a casa de Pernambuco no site. Somos ${pessoas} ${
     pessoas === 1 ? 'pessoa' : 'pessoas'
   } e ainda não temos data certa. Quais datas estão livres?`;
+
+/** Exemplo: "dom 10/1" */
+export const diaCurto = (iso: string) => {
+  const d = paraData(iso);
+  const semana = d.toLocaleDateString('pt-BR', { weekday: 'short' }).replace('.', '');
+  return `${semana} ${d.getDate()}/${d.getMonth() + 1}`;
+};

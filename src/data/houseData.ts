@@ -199,18 +199,22 @@ export const roomDetails = [
 export const amenitiesList = [
   {
     categoria: 'Lazer',
+    foto: 'porch_lounge',
     itens: ['Piscina com cascata e luz de LED', 'Proteção de vidro na piscina', 'Churrasqueira e varanda coberta', 'Mesas, guarda-sol e espreguiçadeiras'],
   },
   {
     categoria: 'Conforto',
+    foto: 'living_room_2',
     itens: ['Ar-condicionado em todos os quartos', 'Wi-Fi', 'Smart TV na sala', 'Sala ampla com sofás'],
   },
   {
     categoria: 'Cozinha',
+    foto: 'kitchen_1',
     itens: ['Fogão de 5 bocas com forno', 'Geladeira e freezer', 'Micro-ondas e cafeteira', 'Pratos, copos, talheres e panelas'],
   },
   {
     categoria: 'Segurança',
+    foto: 'garage_walkway',
     itens: ['Muros altos', 'Portão eletrônico', 'Câmeras na área externa', 'Garagem coberta para 2 carros'],
   },
 ];
