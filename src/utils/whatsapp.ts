@@ -1,5 +1,5 @@
-import { feriados, houseHighlights } from '../data/houseData';
-import { codigoOrigem, comOrigem } from './origem';
+import { feriados, houseHighlights, type Casa } from '../data/houseData';
+import { caminhoDa, comOrigem } from './origem';
 
 export const linkWhatsApp = (mensagem: string) =>
   `https://wa.me/${houseHighlights.whatsappNumber}?text=${encodeURIComponent(comOrigem(mensagem))}`;
@@ -28,10 +28,10 @@ const porExtenso = (iso: string) =>
 export const nomeFeriado = (entrada: string, saida: string) =>
   feriados.find((f) => f.entrada === entrada && f.saida === saida)?.nome;
 
-export const mensagemPedido = (entrada: string, saida: string, pessoas: number) => {
+export const mensagemPedido = (casa: Casa, entrada: string, saida: string, pessoas: number) => {
   const noites = noitesEntre(entrada, saida);
   const feriado = nomeFeriado(entrada, saida);
-  return `Oi, Marcelo! Vi a casa de Pernambuco no site.
+  return `Oi, Marcelo! Vi a casa ${casa.da} no site.
 ${feriado ? `\nOcasião: ${feriado}` : ''}
 Entrada: ${porExtenso(entrada)}
 Saída: ${porExtenso(saida)} (${noites} ${noites === 1 ? 'noite' : 'noites'})
@@ -41,19 +41,19 @@ Está livre? Qual é o valor para ${pessoas === 1 ? '1 pessoa' : `${pessoas} pes
 };
 
 /** Convite para o grupo da viagem. O link abre o site com a data e o número de pessoas já escolhidos. */
-export const mensagemGrupo = (entrada: string, saida: string, pessoas: number) =>
+export const mensagemGrupo = (casa: Casa, entrada: string, saida: string, pessoas: number) =>
   `Gente, olha esta casa com piscina no Guarujá, a 500 m da praia!
 
 ${porExtenso(entrada)} a ${porExtenso(saida)}, para ${pessoas === 1 ? '1 pessoa' : `${pessoas} pessoas`}.
-${houseHighlights.site}${codigoOrigem}?entrada=${entrada}&saida=${saida}&pessoas=${pessoas}
+${houseHighlights.site}${caminhoDa(casa)}?entrada=${entrada}&saida=${saida}&pessoas=${pessoas}
 
 Vamos?`;
 
 /** Abre o WhatsApp para a pessoa escolher com quem falar. */
 export const linkCompartilhar = (mensagem: string) => `https://wa.me/?text=${encodeURIComponent(mensagem)}`;
 
-export const mensagemSemData = (pessoas: number) =>
-  `Oi, Marcelo! Vi a casa de Pernambuco no site. Somos ${pessoas} ${
+export const mensagemSemData = (casa: Casa, pessoas: number) =>
+  `Oi, Marcelo! Vi a casa ${casa.da} no site. Somos ${pessoas} ${
     pessoas === 1 ? 'pessoa' : 'pessoas'
   } e ainda não temos data certa. Quais datas estão livres?`;
 

@@ -1,9 +1,9 @@
 import { useState } from 'react';
-import { houseHighlights, primeiraDataLivre } from '../data/houseData';
+import { primeiraDataLivre, type Casa } from '../data/houseData';
 import { noitesEntre, paraIso } from '../utils/whatsapp';
 
 /** Lê a data e o número de pessoas de um link mandado ao grupo. Ignora o que não for válido. */
-const doLink = (minimo: string) => {
+const doLink = (minimo: string, maximo: number) => {
   const p = new URLSearchParams(window.location.search);
   const data = (nome: string) => {
     const v = p.get(nome) ?? '';
@@ -17,7 +17,7 @@ const doLink = (minimo: string) => {
   return {
     entrada: datasBoas ? entrada : '',
     saida: datasBoas ? saida : '',
-    pessoas: Number.isInteger(pessoas) && pessoas >= 1 && pessoas <= houseHighlights.capacidadeMaxima ? pessoas : 10,
+    pessoas: Number.isInteger(pessoas) && pessoas >= 1 && pessoas <= maximo ? pessoas : 10,
   };
 };
 
@@ -29,21 +29,25 @@ const ultimaData = (minimo: string) => {
 };
 
 /** Datas e número de pessoas escolhidos, usados na capa, no calendário e no exemplo de mensagem. */
-export const usePedido = () => {
+export const usePedido = (casa: Casa) => {
+  const maximo = casa.capacidadeMaxima;
   const hoje = paraIso(new Date());
   const minimo = hoje > primeiraDataLivre ? hoje : primeiraDataLivre;
 
-  const [inicial] = useState(() => doLink(minimo));
+  const [inicial] = useState(() => doLink(minimo, maximo));
   const [entrada, setEntrada] = useState(inicial.entrada);
   const [saida, setSaida] = useState(inicial.saida);
-  const [pessoas, setPessoas] = useState(inicial.pessoas);
+  const [escolhidas, setPessoas] = useState(inicial.pessoas);
+  const pessoas = Math.min(maximo, escolhidas);
   const [aberto, setAberto] = useState(false);
   const [atalho, setAtalho] = useState(0);
 
   return {
+    casa,
     entrada,
     saida,
     pessoas,
+    maximo,
     hoje,
     minimo,
     /** Muda quando as datas vêm de um botão pronto, para o calendário rolar até elas. */
@@ -67,7 +71,7 @@ export const usePedido = () => {
       }
     },
     mudarPessoas: (delta: number) =>
-      setPessoas((p) => Math.min(houseHighlights.capacidadeMaxima, Math.max(1, p + delta))),
+      setPessoas(Math.min(maximo, Math.max(1, pessoas + delta))),
   };
 };
 

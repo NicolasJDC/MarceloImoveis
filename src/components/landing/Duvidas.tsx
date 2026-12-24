@@ -1,10 +1,10 @@
 import React, { useState } from 'react';
 import { ChevronDown, MessageCircle } from 'lucide-react';
-import { duvidas } from '../../data/houseData';
+import type { Casa } from '../../data/houseData';
 import { linkWhatsApp } from '../../utils/whatsapp';
 import { Surgir } from './Surgir';
 
-export const Duvidas: React.FC = () => {
+export const Duvidas: React.FC<{ casa: Casa }> = ({ casa }) => {
   const [aberta, setAberta] = useState<number | null>(0);
 
   return (
@@ -16,7 +16,7 @@ export const Duvidas: React.FC = () => {
           </h2>
         </Surgir>
         <ul className="mt-5 rounded-3xl bg-white border border-gray-200 divide-y divide-gray-200 overflow-hidden">
-          {duvidas.map((d, i) => {
+          {casa.duvidas.map((d, i) => {
             const ativa = i === aberta;
             return (
               <li key={d.pergunta}>

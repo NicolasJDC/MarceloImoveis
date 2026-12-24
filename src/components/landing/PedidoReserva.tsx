@@ -12,7 +12,7 @@ const verde =
 export const BotaoPedir: React.FC<{ pedido: Pedido; aoFaltarData?: () => void }> = ({ pedido, aoFaltarData }) =>
   pedido.noites > 0 ? (
     <a
-      href={linkWhatsApp(mensagemPedido(pedido.entrada, pedido.saida, pedido.pessoas))}
+      href={linkWhatsApp(mensagemPedido(pedido.casa, pedido.entrada, pedido.saida, pedido.pessoas))}
       target="_blank"
       rel="noopener noreferrer"
       className={verde}
@@ -80,8 +80,8 @@ export const PedidoReserva: React.FC<{ pedido: Pedido }> = ({ pedido }) => (
       <a
         href={
           pedido.noites > 0
-            ? linkCompartilhar(mensagemGrupo(pedido.entrada, pedido.saida, pedido.pessoas))
-            : linkWhatsApp(mensagemSemData(pedido.pessoas))
+            ? linkCompartilhar(mensagemGrupo(pedido.casa, pedido.entrada, pedido.saida, pedido.pessoas))
+            : linkWhatsApp(mensagemSemData(pedido.casa, pedido.pessoas))
         }
         target="_blank"
         rel="noopener noreferrer"

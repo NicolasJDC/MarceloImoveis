@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { miniatura, propertyImages, type PropertyImage } from '../../data/houseData';
+import { miniatura, type Casa, type PropertyImage } from '../../data/houseData';
 import { comTransicao } from '../../utils/movimento';
 import { LightboxModal } from './LightboxModal';
 import { Surgir } from './Surgir';
@@ -8,25 +8,25 @@ type Filtro = 'todos' | PropertyImage['category'];
 
 const filtros: { chave: Filtro; nome: string }[] = [
   { chave: 'todos', nome: 'Todas' },
-  { chave: 'piscina', nome: 'Piscina' },
+  { chave: 'piscina', nome: 'Piscina e lazer' },
   { chave: 'quartos', nome: 'Quartos' },
   { chave: 'salas', nome: 'Salas' },
   { chave: 'cozinha', nome: 'Cozinha' },
   { chave: 'banheiros', nome: 'Banheiros' },
-  { chave: 'seguranca', nome: 'Segurança' },
+  { chave: 'seguranca', nome: 'Entrada e garagem' },
 ];
 
-const daCategoria = (f: Filtro) => (f === 'todos' ? propertyImages : propertyImages.filter((i) => i.category === f));
 const imagemDa = (id: string) => document.querySelector<HTMLElement>(`[data-foto="${id}"] img`);
 
-export const Gallery: React.FC = () => {
+export const Gallery: React.FC<{ casa: Casa }> = ({ casa }) => {
+  const daCategoria = (f: Filtro) => (f === 'todos' ? casa.fotos : casa.fotos.filter((i) => i.category === f));
   const [filtro, setFiltro] = useState<Filtro>('todos');
   const [expandida, setExpandida] = useState(false);
   const [aberta, setAberta] = useState<number | null>(null);
 
   const fotos = daCategoria(filtro);
   // Fechada, a galeria mostra só cinco fotos. A primeira já é a capa.
-  const visiveis = expandida ? fotos : propertyImages.slice(1, 6);
+  const visiveis = expandida ? fotos : casa.fotos.slice(1, 6);
 
   /** A miniatura cresce até virar a foto grande. */
   const abrir = (foto: PropertyImage) => {
@@ -98,7 +98,7 @@ export const Gallery: React.FC = () => {
             onClick={() => comTransicao(() => setExpandida(true))}
             className="tocavel mt-5 w-full sm:w-auto min-h-[52px] px-6 rounded-2xl border border-brand-navy bg-white text-brand-navy font-montserrat font-bold text-base"
           >
-            Ver as {propertyImages.length} fotos
+            Ver as {casa.fotos.length} fotos
           </button>
         )}
       </div>

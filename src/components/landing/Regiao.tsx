@@ -1,9 +1,9 @@
 import React from 'react';
 import { Car, MapPin } from 'lucide-react';
-import { passeios } from '../../data/houseData';
+import type { Casa } from '../../data/houseData';
 import { Surgir } from './Surgir';
 
-export const Regiao: React.FC = () => (
+export const Regiao: React.FC<{ casa: Casa }> = ({ casa }) => (
   <section id="regiao" className="scroll-mt-16 py-12 lg:py-16 bg-white">
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <Surgir>
@@ -12,7 +12,7 @@ export const Regiao: React.FC = () => (
         </h2>
       </Surgir>
       <ul className="mt-4 grid md:grid-cols-2 md:gap-x-12">
-        {passeios.map((p, i) => (
+        {casa.passeios.map((p, i) => (
           <li key={p.nome} className="border-b border-gray-200">
             <Surgir atraso={(i % 2) * 80}>
               <a

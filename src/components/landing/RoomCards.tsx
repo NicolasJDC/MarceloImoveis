@@ -1,8 +1,8 @@
 import React, { useRef, useState } from 'react';
-import { roomDetails, miniatura } from '../../data/houseData';
+import { miniatura, type Casa } from '../../data/houseData';
 import { linkWhatsApp } from '../../utils/whatsapp';
 
-export const RoomCards: React.FC = () => {
+export const RoomCards: React.FC<{ casa: Casa }> = ({ casa }) => {
   const trilho = useRef<HTMLDivElement>(null);
   const [atual, setAtual] = useState(0);
   const cartao = () => (trilho.current!.children[1] as HTMLElement).offsetLeft - (trilho.current!.children[0] as HTMLElement).offsetLeft;
@@ -11,9 +11,9 @@ export const RoomCards: React.FC = () => {
   <section id="quartos" className="scroll-mt-16 py-12 lg:py-16 bg-white">
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <h2 className="font-montserrat font-extrabold text-[1.75rem] leading-tight sm:text-3xl lg:text-4xl text-brand-navy">
-        4 quartos, todos com <span className="whitespace-nowrap">ar-condicionado</span>
+        {casa.quartosTitulo}
       </h2>
-      <p className="mt-2 text-base text-gray-700">São 3 suítes e 4 banheiros na casa, além de colchões extras para o grupo.</p>
+      <p className="mt-2 text-base text-gray-700">{casa.quartosTexto}</p>
     </div>
 
     {/* No celular os quartos passam para o lado; no computador ficam em três colunas */}
@@ -21,7 +21,7 @@ export const RoomCards: React.FC = () => {
       ref={trilho}
       onScroll={(e) => setAtual(Math.round(e.currentTarget.scrollLeft / cartao()))}
       className="relative mt-6 max-w-7xl mx-auto flex gap-4 overflow-x-auto snap-x snap-mandatory scroll-px-4 px-4 sm:px-6 sm:scroll-px-6 lg:px-8 pb-2 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible sem-barra">
-      {roomDetails.map((room, i) => (
+      {casa.quartos.map((room, i) => (
         <article key={room.nome} className={`w-[80%] shrink-0 snap-center md:w-auto rounded-3xl overflow-hidden border border-gray-200 bg-white transition-transform duration-300 ease-out ${
             i === atual ? '' : 'max-md:scale-[0.94]'
           }`}>
@@ -35,7 +35,7 @@ export const RoomCards: React.FC = () => {
     </div>
 
     <div className="md:hidden mt-3 flex justify-center">
-      {roomDetails.map((room, i) => (
+      {casa.quartos.map((room, i) => (
         <button
           key={room.nome}
           type="button"
@@ -50,9 +50,9 @@ export const RoomCards: React.FC = () => {
     </div>
 
     <p className="mt-5 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-base text-gray-700">
-      O quarto que falta aqui tem cama de casal.{' '}
+      {casa.quartosFalta.texto}{' '}
       <a
-        href={linkWhatsApp('Oi, Marcelo! Vi a casa de Pernambuco no site. Pode me mandar fotos do outro quarto de casal?')}
+        href={linkWhatsApp(casa.quartosFalta.mensagem)}
         target="_blank"
         rel="noopener noreferrer"
         className="font-semibold text-brand-navy underline underline-offset-4"

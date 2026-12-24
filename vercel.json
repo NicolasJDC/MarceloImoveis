@@ -12,6 +12,14 @@
       "destination": "/planejamento/index.html"
     },
     {
+      "source": "/jardim-virginia",
+      "destination": "/jardim-virginia/index.html"
+    },
+    {
+      "source": "/:origem/jardim-virginia",
+      "destination": "/jardim-virginia/index.html"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }

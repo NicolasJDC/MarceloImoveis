@@ -12,6 +12,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: 'index.html',
+        'jardim-virginia': 'jardim-virginia/index.html',
         planejamento: 'planejamento/index.html',
       },
     },

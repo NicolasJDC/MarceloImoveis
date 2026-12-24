@@ -1,13 +1,12 @@
 import React, { useState } from 'react';
 import { Check } from 'lucide-react';
-import { amenitiesList, propertyImages } from '../../data/houseData';
+import type { Casa } from '../../data/houseData';
 import { Surgir } from './Surgir';
 
-const fotoDe = (id: string) => propertyImages.find((f) => f.id === id)!;
-
-export const Amenities: React.FC = () => {
+export const Amenities: React.FC<{ casa: Casa }> = ({ casa }) => {
+  const fotoDe = (id: string) => casa.fotos.find((f) => f.id === id)!;
   const [ativa, setAtiva] = useState(0);
-  const grupo = amenitiesList[ativa];
+  const grupo = casa.itens[ativa];
 
   return (
     <section id="lazer" className="scroll-mt-16 py-12 lg:py-16 bg-brand-bg">
@@ -20,7 +19,7 @@ export const Amenities: React.FC = () => {
               className="absolute top-1 bottom-1 left-1 w-[calc((100%-0.5rem)/4)] rounded-xl bg-white shadow-sm transition-transform duration-300 ease-out"
               style={{ transform: `translateX(${ativa * 100}%)` }}
             />
-            {amenitiesList.map((g, i) => (
+            {casa.itens.map((g, i) => (
               <button
                 key={g.categoria}
                 type="button"
@@ -35,7 +34,7 @@ export const Amenities: React.FC = () => {
         </Surgir>
         <Surgir className="mt-5 grid gap-5 lg:grid-cols-2 lg:gap-10 lg:items-center">
           <div className="relative aspect-[4/3] rounded-3xl overflow-hidden bg-gray-200">
-            {amenitiesList.map((g, i) => (
+            {casa.itens.map((g, i) => (
               <img
                 key={g.categoria}
                 src={fotoDe(g.foto).url}

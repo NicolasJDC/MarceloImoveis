@@ -1,6 +1,5 @@
 import React from 'react';
 import { Minus, Plus } from 'lucide-react';
-import { houseHighlights } from '../../data/houseData';
 import type { Pedido } from '../../hooks/usePedido';
 
 const botao =
@@ -10,7 +9,7 @@ export const ControlePessoas: React.FC<{ pedido: Pedido }> = ({ pedido }) => (
   <div className="flex items-center justify-between gap-3">
     <div>
       <span className="block text-base font-semibold text-brand-navy">Pessoas</span>
-      <span className="block text-sm text-gray-600">Até {houseHighlights.capacidadeMaxima}, com crianças</span>
+      <span className="block text-sm text-gray-600">Até {pedido.maximo}, com crianças</span>
     </div>
     <div role="group" aria-label="Número de pessoas" className="flex items-center gap-1">
       <button type="button" aria-label="Menos uma pessoa" disabled={pedido.pessoas <= 1} onClick={() => pedido.mudarPessoas(-1)} className={botao}>
@@ -22,7 +21,7 @@ export const ControlePessoas: React.FC<{ pedido: Pedido }> = ({ pedido }) => (
       <button
         type="button"
         aria-label="Mais uma pessoa"
-        disabled={pedido.pessoas >= houseHighlights.capacidadeMaxima}
+        disabled={pedido.pessoas >= pedido.maximo}
         onClick={() => pedido.mudarPessoas(1)}
         className={botao}
       >

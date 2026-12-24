@@ -21,8 +21,8 @@ export const ComoReservar: React.FC<{ pedido: Pedido }> = ({ pedido }) => {
   };
   const temData = pedido.noites > 0;
   const mensagem = temData
-    ? mensagemPedido(pedido.entrada, pedido.saida, pedido.pessoas)
-    : mensagemPedido(exemplo.entrada, exemplo.saida, pedido.pessoas);
+    ? mensagemPedido(pedido.casa, pedido.entrada, pedido.saida, pedido.pessoas)
+    : mensagemPedido(pedido.casa, exemplo.entrada, exemplo.saida, pedido.pessoas);
 
   return (
     <section id="reserva" className="scroll-mt-16 bg-brand-navy text-white overflow-hidden">
