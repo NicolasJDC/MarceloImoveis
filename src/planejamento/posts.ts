@@ -37,7 +37,7 @@ export const dias: Dia[] = [
     post: {
       formato: 'Carrossel',
       titulo: 'Conheça a casa de Pernambuco',
-      situacao: 'pronto',
+      situacao: 'postado',
       midias: imagens('23-qua-carrossel', 6),
       legenda: `Casa de temporada no Guarujá com piscina, para até 20 pessoas, a 500 m da Praia de Pernambuco.
 Tem 4 quartos (3 suítes), churrasqueira, Wi-Fi, cozinha equipada e ar-condicionado em todos os quartos.
