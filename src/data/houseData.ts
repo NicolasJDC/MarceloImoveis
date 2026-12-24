@@ -200,6 +200,10 @@ export const duvidas: { pergunta: string; resposta: string; mensagem?: string }[
       'Depende de quantas pessoas vão, da época e do número de noites. Escolha a data, diga o tamanho do grupo e o Marcelo responde com o valor para vocês.',
   },
   {
+    pergunta: 'Como é o pagamento?',
+    resposta: 'O Marcelo explica as condições junto com o valor e o contrato. Leia tudo antes de pagar.',
+  },
+  {
     pergunta: 'Posso ver a casa antes de decidir?',
     resposta: 'Pode. Peça uma chamada de vídeo e o Marcelo mostra a casa para você.',
     mensagem: 'Oi, Marcelo! Vi a casa de Pernambuco no site. Podemos marcar uma chamada de vídeo para eu conhecer a casa?',

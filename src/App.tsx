@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Navbar } from './components/landing/Navbar';
 import { Hero } from './components/landing/Hero';
 import { Gallery } from './components/landing/Gallery';
@@ -15,6 +15,12 @@ import { usePedido } from './hooks/usePedido';
 
 export const App: React.FC = () => {
   const pedido = usePedido();
+
+  // Um link como /#reserva só encontra a seção depois que a página é montada.
+  useEffect(() => {
+    const id = window.location.hash.slice(1);
+    if (id) document.getElementById(id)?.scrollIntoView({ behavior: 'auto' });
+  }, []);
 
   return (
     <div className="min-h-screen bg-brand-bg flex flex-col selection:bg-brand-gold-light selection:text-brand-navy">

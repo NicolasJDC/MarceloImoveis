@@ -1,7 +1,8 @@
 import { feriados, houseHighlights } from '../data/houseData';
+import { codigoOrigem, comOrigem } from './origem';
 
 export const linkWhatsApp = (mensagem: string) =>
-  `https://wa.me/${houseHighlights.whatsappNumber}?text=${encodeURIComponent(mensagem)}`;
+  `https://wa.me/${houseHighlights.whatsappNumber}?text=${encodeURIComponent(comOrigem(mensagem))}`;
 
 const paraData = (iso: string) => {
   const [ano, mes, dia] = iso.split('-').map(Number);
@@ -44,7 +45,7 @@ export const mensagemGrupo = (entrada: string, saida: string, pessoas: number) =
   `Gente, olha esta casa com piscina no Guarujá, a 500 m da praia!
 
 ${porExtenso(entrada)} a ${porExtenso(saida)}, para ${pessoas === 1 ? '1 pessoa' : `${pessoas} pessoas`}.
-${houseHighlights.site}?entrada=${entrada}&saida=${saida}&pessoas=${pessoas}
+${houseHighlights.site}${codigoOrigem}?entrada=${entrada}&saida=${saida}&pessoas=${pessoas}
 
 Vamos?`;
 

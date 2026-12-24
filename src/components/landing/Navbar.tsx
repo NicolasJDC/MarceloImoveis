@@ -5,7 +5,7 @@ const links = [
   { label: 'Fotos', href: '#galeria' },
   { label: 'Quartos', href: '#quartos' },
   { label: 'A casa', href: '#lazer' },
-  { label: 'Como reservar', href: '#valores' },
+  { label: 'Como reservar', href: '#reserva' },
   { label: 'Dúvidas', href: '#duvidas' },
 ];
 

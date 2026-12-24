@@ -1,13 +1,17 @@
 import React from 'react';
-import { feriados } from '../../data/houseData';
+import { ShieldCheck } from 'lucide-react';
+import { feriados, houseHighlights } from '../../data/houseData';
+import { comOrigem } from '../../utils/origem';
 import { mensagemPedido, somarDias } from '../../utils/whatsapp';
 import type { Pedido } from '../../hooks/usePedido';
 import { Surgir } from './Surgir';
 
 const passos = [
   { titulo: 'Escolha a data e quantos vão', texto: 'O WhatsApp abre com o pedido pronto. É só enviar.' },
-  { titulo: 'Receba o valor do seu grupo', texto: 'Ele muda com o número de pessoas, a época e as noites.' },
+  { titulo: 'Receba o valor do seu grupo', texto: 'O Marcelo confirma se a data está livre e passa o valor.' },
   { titulo: 'Veja a casa por vídeo', texto: 'Peça uma chamada de vídeo e conheça tudo antes de decidir.' },
+  { titulo: 'Leia o contrato', texto: 'Tire suas dúvidas sobre pagamento e cancelamento antes de pagar.' },
+  { titulo: 'Receba o endereço', texto: 'Com a reserva fechada, você recebe o endereço completo da casa.' },
 ];
 
 export const ComoReservar: React.FC<{ pedido: Pedido }> = ({ pedido }) => {
@@ -21,11 +25,11 @@ export const ComoReservar: React.FC<{ pedido: Pedido }> = ({ pedido }) => {
     : mensagemPedido(exemplo.entrada, exemplo.saida, pedido.pessoas);
 
   return (
-    <section id="valores" className="scroll-mt-16 bg-brand-navy text-white overflow-hidden">
+    <section id="reserva" className="scroll-mt-16 bg-brand-navy text-white overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16 grid gap-10 lg:grid-cols-2 lg:items-center">
         <div>
           <Surgir>
-            <h2 className="font-montserrat font-extrabold text-[1.75rem] leading-tight sm:text-3xl lg:text-4xl">Como reservar</h2>
+            <h2 className="font-montserrat font-extrabold text-[1.75rem] leading-tight sm:text-3xl lg:text-4xl">Como funciona a reserva</h2>
             <p className="mt-2 text-base text-blue-100">Você fala direto com o Marcelo, da família dona da casa.</p>
           </Surgir>
           <ol className="mt-7 space-y-6">
@@ -43,6 +47,16 @@ export const ComoReservar: React.FC<{ pedido: Pedido }> = ({ pedido }) => {
               </li>
             ))}
           </ol>
+          <Surgir className="mt-8 rounded-3xl bg-white/10 p-5 flex gap-4">
+            <ShieldCheck className="shrink-0 w-7 h-7 text-brand-gold" />
+            <div>
+              <h3 className="font-montserrat font-bold text-lg">Para reservar com segurança</h3>
+              <p className="mt-1 text-base text-blue-100 leading-relaxed">
+                Feche só pelo WhatsApp <strong className="text-white whitespace-nowrap">{houseHighlights.whatsappDisplay}</strong>. Antes de
+                pagar, confira com o Marcelo o nome de quem vai receber.
+              </p>
+            </div>
+          </Surgir>
         </div>
         <Surgir atraso={150}>
           <div className="max-w-md mx-auto rounded-3xl bg-[#EFE7DC] p-4 sm:p-5">
@@ -51,7 +65,7 @@ export const ComoReservar: React.FC<{ pedido: Pedido }> = ({ pedido }) => {
               key={mensagem}
               className="balao mt-3 ml-8 rounded-2xl rounded-tr-md bg-[#D9FDD3] px-4 py-3 text-base text-gray-900 whitespace-pre-line"
             >
-              {mensagem}
+              {comOrigem(mensagem)}
             </p>
             <button
               type="button"
