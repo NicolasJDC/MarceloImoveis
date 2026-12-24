@@ -1,17 +1,20 @@
 import React from 'react';
-import { datasRapidas } from '../../data/houseData';
-import { mensagemPedido } from '../../utils/whatsapp';
+import { feriados } from '../../data/houseData';
+import { mensagemPedido, somarDias } from '../../utils/whatsapp';
 import type { Pedido } from '../../hooks/usePedido';
 import { Surgir } from './Surgir';
 
 const passos = [
-  { titulo: 'Escolha a data', texto: 'O WhatsApp abre com o pedido pronto. É só enviar.' },
-  { titulo: 'Receba o valor', texto: 'Ele depende da época, do número de pessoas e das noites.' },
+  { titulo: 'Escolha a data e quantos vão', texto: 'O WhatsApp abre com o pedido pronto. É só enviar.' },
+  { titulo: 'Receba o valor do seu grupo', texto: 'Ele muda com o número de pessoas, a época e as noites.' },
   { titulo: 'Veja a casa por vídeo', texto: 'Peça uma chamada de vídeo e conheça tudo antes de decidir.' },
 ];
 
 export const ComoReservar: React.FC<{ pedido: Pedido }> = ({ pedido }) => {
-  const exemplo = datasRapidas[datasRapidas.length - 1];
+  const exemplo = feriados.find((f) => f.entrada >= pedido.minimo) ?? {
+    entrada: pedido.minimo,
+    saida: somarDias(pedido.minimo, 3),
+  };
   const temData = pedido.noites > 0;
   const mensagem = temData
     ? mensagemPedido(pedido.entrada, pedido.saida, pedido.pessoas)

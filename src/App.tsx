@@ -4,6 +4,9 @@ import { Hero } from './components/landing/Hero';
 import { Gallery } from './components/landing/Gallery';
 import { RoomCards } from './components/landing/RoomCards';
 import { Amenities } from './components/landing/Amenities';
+import { Feriados } from './components/landing/Feriados';
+import { Regiao } from './components/landing/Regiao';
+import { Duvidas } from './components/landing/Duvidas';
 import { ComoReservar } from './components/landing/ComoReservar';
 import { Footer } from './components/landing/Footer';
 import { BarraApp } from './components/landing/BarraApp';
@@ -18,10 +21,13 @@ export const App: React.FC = () => {
       <Navbar aoReservar={pedido.abrir} />
       <main className="flex-1">
         <Hero pedido={pedido} />
+        <Feriados pedido={pedido} />
         <Gallery />
         <RoomCards />
         <Amenities />
+        <Regiao />
         <ComoReservar pedido={pedido} />
+        <Duvidas />
       </main>
       <Footer />
       <BarraApp aoReservar={pedido.abrir} />

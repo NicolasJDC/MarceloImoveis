@@ -103,6 +103,15 @@
 .item { animation: surgir-de-baixo 0.4s ease-out backwards; }
 .balao { animation: crescer 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.1); transform-origin: top right; }
 
+/* Dúvidas: a resposta abre empurrando o que vem depois */
+.resposta {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition: grid-template-rows 0.3s ease-out, visibility 0.3s;
+}
+.resposta.aberta { grid-template-rows: 1fr; visibility: visible; }
+
 .link-menu {
   background: linear-gradient(#D4AF37, #D4AF37) left bottom / 0 2px no-repeat;
   padding-block: 4px;

@@ -1,7 +1,7 @@
 import React from 'react';
-import { CalendarDays, ChevronRight, MessageCircle } from 'lucide-react';
-import { datasRapidas } from '../../data/houseData';
-import { diaCurto, linkWhatsApp, mensagemPedido, mensagemSemData } from '../../utils/whatsapp';
+import { CalendarDays, ChevronRight, MessageCircle, Share2 } from 'lucide-react';
+import { feriados } from '../../data/houseData';
+import { diaCurto, linkCompartilhar, linkWhatsApp, mensagemGrupo, mensagemPedido, mensagemSemData } from '../../utils/whatsapp';
 import { ControlePessoas } from './ControlePessoas';
 import type { Pedido } from '../../hooks/usePedido';
 
@@ -26,10 +26,12 @@ export const BotaoPedir: React.FC<{ pedido: Pedido; aoFaltarData?: () => void }>
     </button>
   );
 
-export const DatasRapidas: React.FC<{ pedido: Pedido }> = ({ pedido }) => (
-  <div className="flex flex-wrap gap-2">
-    {datasRapidas
+/** Na capa, só os dois próximos feriados; no calendário, todos, em uma faixa que passa para o lado. */
+export const DatasRapidas: React.FC<{ pedido: Pedido; emFaixa?: boolean }> = ({ pedido, emFaixa }) => (
+  <div className={emFaixa ? 'sem-barra -mx-5 px-5 flex gap-2 overflow-x-auto' : 'flex flex-wrap gap-2'}>
+    {feriados
       .filter((d) => d.entrada >= pedido.minimo)
+      .slice(0, emFaixa ? undefined : 2)
       .map((d) => {
         const ativa = pedido.entrada === d.entrada && pedido.saida === d.saida;
         return (
@@ -38,11 +40,11 @@ export const DatasRapidas: React.FC<{ pedido: Pedido }> = ({ pedido }) => (
             type="button"
             aria-pressed={ativa}
             onClick={() => pedido.definirDatas(d.entrada, d.saida)}
-            className={`tocavel min-h-[44px] px-4 rounded-full border text-sm font-semibold ${
+            className={`tocavel shrink-0 whitespace-nowrap min-h-[44px] px-4 rounded-full border text-sm font-semibold ${
               ativa ? 'bg-brand-navy border-brand-navy text-white' : 'bg-white border-gray-300 text-brand-navy'
             }`}
           >
-            {d.nome}
+            {d.curto}
           </button>
         );
       })}
@@ -69,16 +71,24 @@ export const PedidoReserva: React.FC<{ pedido: Pedido }> = ({ pedido }) => (
       </span>
       <ChevronRight className="w-5 h-5 shrink-0" />
     </button>
-    <ControlePessoas pedido={pedido} />
+    <div>
+      <ControlePessoas pedido={pedido} />
+      <p className="mt-2 text-sm text-gray-700">O valor muda conforme o tamanho do grupo.</p>
+    </div>
     <div>
       <BotaoPedir pedido={pedido} aoFaltarData={pedido.abrir} />
       <a
-        href={linkWhatsApp(mensagemSemData(pedido.pessoas))}
+        href={
+          pedido.noites > 0
+            ? linkCompartilhar(mensagemGrupo(pedido.entrada, pedido.saida, pedido.pessoas))
+            : linkWhatsApp(mensagemSemData(pedido.pessoas))
+        }
         target="_blank"
         rel="noopener noreferrer"
-        className="mt-1 -mb-2 w-full min-h-[44px] inline-flex items-center justify-center text-sm font-semibold text-brand-navy underline underline-offset-4"
+        className="mt-1 -mb-2 w-full min-h-[44px] inline-flex items-center justify-center gap-2 text-sm font-semibold text-brand-navy underline underline-offset-4"
       >
-        Ainda não tenho data
+        {pedido.noites > 0 && <Share2 className="w-4 h-4" />}
+        {pedido.noites > 0 ? 'Mandar esta data para o grupo' : 'Ainda não tenho data'}
       </a>
     </div>
   </div>

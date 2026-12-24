@@ -1,4 +1,4 @@
-import { houseHighlights } from '../data/houseData';
+import { feriados, houseHighlights } from '../data/houseData';
 
 export const linkWhatsApp = (mensagem: string) =>
   `https://wa.me/${houseHighlights.whatsappNumber}?text=${encodeURIComponent(mensagem)}`;
@@ -23,16 +23,33 @@ export const noitesEntre = (entrada: string, saida: string) =>
 const porExtenso = (iso: string) =>
   paraData(iso).toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' });
 
+/** Nome do feriado quando as datas são exatamente as sugeridas. */
+export const nomeFeriado = (entrada: string, saida: string) =>
+  feriados.find((f) => f.entrada === entrada && f.saida === saida)?.nome;
+
 export const mensagemPedido = (entrada: string, saida: string, pessoas: number) => {
   const noites = noitesEntre(entrada, saida);
+  const feriado = nomeFeriado(entrada, saida);
   return `Oi, Marcelo! Vi a casa de Pernambuco no site.
-
+${feriado ? `\nOcasião: ${feriado}` : ''}
 Entrada: ${porExtenso(entrada)}
 Saída: ${porExtenso(saida)} (${noites} ${noites === 1 ? 'noite' : 'noites'})
 Pessoas: ${pessoas}
 
-Está livre? Qual é o valor?`;
+Está livre? Qual é o valor para ${pessoas === 1 ? '1 pessoa' : `${pessoas} pessoas`}?`;
 };
+
+/** Convite para o grupo da viagem. O link abre o site com a data e o número de pessoas já escolhidos. */
+export const mensagemGrupo = (entrada: string, saida: string, pessoas: number) =>
+  `Gente, olha esta casa com piscina no Guarujá, a 500 m da praia!
+
+${porExtenso(entrada)} a ${porExtenso(saida)}, para ${pessoas === 1 ? '1 pessoa' : `${pessoas} pessoas`}.
+${houseHighlights.site}?entrada=${entrada}&saida=${saida}&pessoas=${pessoas}
+
+Vamos?`;
+
+/** Abre o WhatsApp para a pessoa escolher com quem falar. */
+export const linkCompartilhar = (mensagem: string) => `https://wa.me/?text=${encodeURIComponent(mensagem)}`;
 
 export const mensagemSemData = (pessoas: number) =>
   `Oi, Marcelo! Vi a casa de Pernambuco no site. Somos ${pessoas} ${

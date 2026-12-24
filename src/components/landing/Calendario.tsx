@@ -4,9 +4,8 @@ import { paraIso, diaCurto } from '../../utils/whatsapp';
 import { menosMovimento } from '../../utils/movimento';
 import { ControlePessoas } from './ControlePessoas';
 import { BotaoPedir, DatasRapidas } from './PedidoReserva';
-import type { Pedido } from '../../hooks/usePedido';
+import { MESES, type Pedido } from '../../hooks/usePedido';
 
-const MESES = 6;
 const semana = ['D', 'S', 'T', 'Q', 'Q', 'S', 'S'];
 
 const Mes: React.FC<{ ano: number; mes: number; pedido: Pedido }> = ({ ano, mes, pedido }) => {
@@ -76,6 +75,27 @@ export const Calendario: React.FC<{ pedido: Pedido }> = ({ pedido }) => {
     lista.current!.scrollTop = alvo ? alvo.offsetTop - lista.current!.offsetTop : 0;
   }, [pedido.aberto, pedido.entrada]);
 
+  // Deixa à vista o botão do feriado escolhido.
+  useEffect(() => {
+    if (!pedido.aberto) return;
+    const botao = dialogo.current!.querySelector<HTMLElement>('.sem-barra [aria-pressed="true"]');
+    const faixa = botao?.parentElement;
+    if (botao && faixa) faixa.scrollLeft = botao.offsetLeft - faixa.offsetLeft - (faixa.clientWidth - botao.offsetWidth) / 2;
+  }, [pedido.aberto, pedido.atalho]);
+
+  // Um feriado tocado dentro do painel leva o calendário até o mês dele.
+  useEffect(() => {
+    if (!pedido.atalho || !dialogo.current!.open) return;
+    const alvo = lista.current!.querySelector<HTMLElement>(`[data-mes="${pedido.entrada.slice(0, 7)}"]`);
+    if (alvo) {
+      lista.current!.scrollTo({
+        top: alvo.offsetTop - lista.current!.offsetTop,
+        behavior: menosMovimento() ? 'auto' : 'smooth',
+      });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pedido.atalho]);
+
   const fechar = () => {
     const d = dialogo.current!;
     const fim = () => {
@@ -132,7 +152,7 @@ export const Calendario: React.FC<{ pedido: Pedido }> = ({ pedido }) => {
           </div>
         </div>
         <div className="shrink-0 px-5 pb-2">
-          <DatasRapidas pedido={pedido} />
+          <DatasRapidas pedido={pedido} emFaixa />
           <div aria-hidden className="mt-3 grid grid-cols-7 text-center text-sm font-semibold text-gray-600">
             {semana.map((d, i) => (
               <span key={i}>{d}</span>

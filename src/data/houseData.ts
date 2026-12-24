@@ -166,16 +166,85 @@ export const houseHighlights = {
   vagas: 2,
   whatsappNumber: '5513988659092',
   whatsappDisplay: '(13) 98865-9092',
+  site: 'https://marceloimoveis.vercel.app/',
   instagram: 'https://www.instagram.com/marcelohospedagem/',
 };
 
 /** As casas estão alugadas até o fim de 2026: o pedido só aceita entrada a partir desta data. */
 export const primeiraDataLivre = '2027-01-01';
 
-/** Botões de data pronta no pedido. Somem sozinhos depois que a data passa. */
-export const datasRapidas = [
-  { nome: 'Feriado de SP', entrada: '2027-01-22', saida: '2027-01-25' },
-  { nome: 'Carnaval', entrada: '2027-02-05', saida: '2027-02-10' },
+/**
+ * Feriados que aparecem como sugestão de data. Somem sozinhos depois que passam.
+ * São só sugestões: o site não diz se a casa está livre, quem confirma é o Marcelo.
+ */
+export const feriados = [
+  { nome: 'Aniversário de São Paulo', curto: 'Feriado de SP', entrada: '2027-01-22', saida: '2027-01-25' },
+  { nome: 'Carnaval', curto: 'Carnaval', entrada: '2027-02-05', saida: '2027-02-10' },
+  { nome: 'Páscoa', curto: 'Páscoa', entrada: '2027-03-25', saida: '2027-03-28' },
+  { nome: 'Tiradentes', curto: 'Tiradentes', entrada: '2027-04-21', saida: '2027-04-25' },
+  { nome: 'Corpus Christi', curto: 'Corpus Christi', entrada: '2027-05-27', saida: '2027-05-30' },
+  { nome: '9 de Julho', curto: '9 de Julho', entrada: '2027-07-09', saida: '2027-07-11' },
+  { nome: 'Independência', curto: '7 de Setembro', entrada: '2027-09-03', saida: '2027-09-07' },
+  { nome: 'Nossa Senhora Aparecida', curto: '12 de Outubro', entrada: '2027-10-08', saida: '2027-10-12' },
+  { nome: 'Finados', curto: 'Finados', entrada: '2027-10-29', saida: '2027-11-02' },
+  { nome: 'Proclamação da República', curto: '15 de Novembro', entrada: '2027-11-12', saida: '2027-11-15' },
+  { nome: 'Natal', curto: 'Natal', entrada: '2027-12-23', saida: '2027-12-26' },
+  { nome: 'Réveillon', curto: 'Réveillon', entrada: '2027-12-30', saida: '2028-01-02' },
+];
+
+/** Só informações já confirmadas. O que falta confirmar vira pergunta para o Marcelo. */
+export const duvidas: { pergunta: string; resposta: string; mensagem?: string }[] = [
+  {
+    pergunta: 'Quanto custa?',
+    resposta:
+      'Depende de quantas pessoas vão, da época e do número de noites. Escolha a data, diga o tamanho do grupo e o Marcelo responde com o valor para vocês.',
+  },
+  {
+    pergunta: 'Posso ver a casa antes de decidir?',
+    resposta: 'Pode. Peça uma chamada de vídeo e o Marcelo mostra a casa para você.',
+    mensagem: 'Oi, Marcelo! Vi a casa de Pernambuco no site. Podemos marcar uma chamada de vídeo para eu conhecer a casa?',
+  },
+  {
+    pergunta: 'Criança conta no número de pessoas?',
+    resposta: 'Conta. O limite é de 20 pessoas, somando adultos e crianças.',
+  },
+  {
+    pergunta: 'Dá para ir à praia a pé?',
+    resposta: 'Dá. A Praia de Pernambuco fica a 500 metros da casa.',
+  },
+  {
+    pergunta: 'Posso levar meu pet?',
+    resposta: 'Combine antes com o Marcelo. Conte qual é o animal e o porte dele.',
+    mensagem: 'Oi, Marcelo! Vi a casa de Pernambuco no site e quero levar meu pet. Ele é um ... de porte ... Pode?',
+  },
+  {
+    pergunta: 'Preciso levar roupa de cama e toalhas?',
+    resposta: 'Pergunte ao Marcelo ao fechar a data, para saber o que colocar na mala.',
+    mensagem: 'Oi, Marcelo! Vi a casa de Pernambuco no site. Preciso levar roupa de cama e toalhas?',
+  },
+];
+
+export const passeios = [
+  {
+    nome: 'Praia de Pernambuco',
+    texto: 'A 500 metros da casa. Tem barracas na areia e cantos de mar mais calmo.',
+    mapa: 'Praia de Pernambuco, Guarujá',
+  },
+  {
+    nome: 'Praia do Mar Casado',
+    texto: 'Ao lado de Pernambuco. Com a maré baixa, uma faixa de areia leva até a ilha. Veja o horário da maré, vá de dia e em grupo.',
+    mapa: 'Praia do Mar Casado, Guarujá',
+  },
+  {
+    nome: 'Enseada e Acqua Mundo',
+    texto: 'A praia mais longa da cidade, com muitos quiosques. O aquário é um bom plano para dia de chuva.',
+    mapa: 'Acqua Mundo, Guarujá',
+  },
+  {
+    nome: 'Fortaleza da Barra Grande',
+    texto: 'Construção de 1584 na entrada do porto, hoje aberta como museu. Confira o horário antes de ir.',
+    mapa: 'Fortaleza de Santo Amaro da Barra Grande, Guarujá',
+  },
 ];
 
 export const roomDetails = [

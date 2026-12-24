@@ -6,6 +6,7 @@ const links = [
   { label: 'Quartos', href: '#quartos' },
   { label: 'A casa', href: '#lazer' },
   { label: 'Como reservar', href: '#valores' },
+  { label: 'Dúvidas', href: '#duvidas' },
 ];
 
 export const Navbar: React.FC<{ aoReservar: () => void }> = ({ aoReservar }) => {
